@@ -55,7 +55,7 @@ npx tsc --noEmit -p packages/ui-v3/tsconfig.json
 
 ```
 apps/
-  docs/         — ui-v3를 붙여서 쓰는 로컬 플레이그라운드 앱
+  docs/         — 제품 문서 사이트 (lds-docs.vercel.app, `pnpm --filter @lds/docs dev`)
   storybook/    — 컴포넌트 문서 + 시각 리뷰 (Vercel 자동 배포)
 packages/
   ui-v3/        — 퍼블리시 대상 React 컴포넌트 라이브러리 (npm: @lawkit/ui)
@@ -64,6 +64,7 @@ packages/
   typescript-config/ — 공유 tsconfig
 designs/        — Figma/Zeplin 드롭존
 docs/superpowers/ — 브랜치별 설계 문서(specs)·구현 계획(plans) 아카이브
+scripts/        — 자동 생성 도구 (CLAUDE.md·Props 표) + npm publish 게이트
 ```
 
 자세한 패키지 설명은 [[Architecture]] 참고.

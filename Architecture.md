@@ -11,7 +11,7 @@ pnpm workspaces + Turborepo. `pnpm-workspace.yaml` 기준 `apps/*`, `packages/*`
 | `packages/eslint-config` | — | 공유 ESLint 설정 |
 | `packages/typescript-config` | — | 공유 tsconfig (base / react-library 등) |
 | `apps/storybook` | `@lds/storybook` | Storybook 문서 앱, Vercel 자동 배포 |
-| `apps/docs` | — | ui-v3를 실제로 붙여서 쓰는 로컬 플레이그라운드 |
+| `apps/docs` | — | seed-design 스타일 제품 문서 사이트 → lds-docs.vercel.app (⌘K 검색, 다크모드, `/llms.txt`, Props 자동 생성) |
 
 ## `packages/tokens` 레이어 구조
 
@@ -42,7 +42,8 @@ src/
     Colors.stories.tsx          — Tokens/Colors 문서
     Typography.stories.tsx      — Tokens/Typography 문서
   foundations/                 — field 등 여러 컴포넌트가 공유하는 저수준 유닛
-  lib/                         — Portal, useFocusTrap, cx 등 유틸리티
+  lib/                         — Portal, useFocusTrap, cx + 오버레이 공통 훅(useControllableState,
+                                 useDismissibleLayer, useScrollLock, usePresence — 내부 전용, 배럴 미export)
   test/                        — 테스트 유틸(`renderWithUser`, jest-dom 셋업)
   index.ts                     — 패키지 공개 export barrel (컴포넌트 + 타입)
 ```
@@ -53,7 +54,7 @@ src/
 
 - **Guide** — `Theming` (브랜드 컬러 커스터마이징 가이드, 프리셋 5종)
 - **Tokens** — `Colors`(Semantic/Primitive/Presets), `Typography`(Foundation Scale + 13개 semantic text style 카테고리)
-- **Components** — 48개 컴포넌트 각각의 스토리
+- **Components** — 54개 컴포넌트 각각의 스토리 (+ Template Code)
 
 ## 빌드/배포
 

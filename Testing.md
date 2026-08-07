@@ -1,5 +1,7 @@
 # Testing
 
+현재 규모: **61개 테스트 파일 / 475개 테스트** (컴포넌트 454 + lib 훅 21, 2026-08 기준).
+
 ## 스택
 
 - **Vitest** + `@testing-library/react` + `@testing-library/user-event` + `jsdom`

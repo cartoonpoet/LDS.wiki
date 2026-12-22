@@ -17,7 +17,7 @@ pnpm workspaces + Turborepo. `pnpm-workspace.yaml` 기준 `apps/*`, `packages/*`
 
 ```
 src/
-  foundation/          — 원시 스케일 (팔레트, 폰트 사이즈/굵기/자간/행간, spacing, radius, shadow)
+  foundation/          — 원시 스케일 (팔레트, 폰트 사이즈/굵기/자간/행간, space, radius, shadow, size, duration, easing, breakpoint)
   semantic/            — foundation을 조합한 의미 기반 토큰 (color-roles, text-styles)
   contracts/           — vanilla-extract createThemeContract (themeVars)
   themes/              — 라이트 테마 등 실제 값 매핑 (light-theme.css.ts)
@@ -41,6 +41,7 @@ src/
     docHelpers.tsx              — 스와치/텍스트 스펙시먼 렌더링 헬퍼 (테스트 있음)
     Colors.stories.tsx          — Tokens/Colors 문서
     Typography.stories.tsx      — Tokens/Typography 문서
+    Layout.stories.tsx          — Tokens/Layout 문서 (space · radius 등)
   foundations/                 — field 등 여러 컴포넌트가 공유하는 저수준 유닛
   lib/                         — Portal, useFocusTrap, cx + 오버레이 공통 훅(useControllableState,
                                  useDismissibleLayer, useScrollLock, usePresence — 내부 전용, 배럴 미export)
@@ -53,8 +54,8 @@ src/
 `apps/storybook/.storybook/preview.tsx`의 `storySort`로 최상위 그룹 순서를 `Guide → Tokens → Components`로 고정합니다.
 
 - **Guide** — `Theming` (브랜드 컬러 커스터마이징 가이드, 프리셋 5종)
-- **Tokens** — `Colors`(Semantic/Primitive/Presets), `Typography`(Foundation Scale + 13개 semantic text style 카테고리)
-- **Components** — 54개 컴포넌트 각각의 스토리 (+ Template Code)
+- **Tokens** — `Colors`(Semantic/Primitive/Presets), `Typography`(Foundation Scale + 15개 semantic text style 카테고리), `Layout`
+- **Components** — 77개 컴포넌트 각각의 스토리 (+ Template Code)
 
 ## 빌드/배포
 
@@ -67,5 +68,22 @@ pnpm --filter @lawkit/ui test        # 1. ui-v3 테스트 — 실패 시 배포 
 && cd apps/storybook && pnpm run build # 4. Storybook 정적 빌드
 ```
 
-- `scripts/publish-if-new.mjs`는 `NPM_TOKEN` 환경변수가 있을 때만 동작합니다(로컬에서는 스킵). `packages/ui-v3/package.json`의 `version`이 이미 npm에 배포된 버전이면 스킵하고, 아니면 그대로 publish합니다 — 즉 **버전을 올리고 커밋해서 Vercel 빌드가 돌면 그게 곧 npm publish 트리거**입니다.
-- `@lawkit/ui` 버전업은 `chore: release vX.X.X [skip ci]` 형태의 커밋으로 이루어집니다.
+- `scripts/publish-if-new.mjs`는 `NPM_TOKEN` 환경변수가 있을 때만 동작합니다(로컬에서는 스킵). `packages/ui-v3/package.json`의 `version`이 이미 npm에 배포된 버전이면 스킵합니다. 버전은 아래 main 배포가 올리므로, 브랜치 미리보기 빌드에서는 보통 스킵됩니다.
+- 푸시한 커밋마다 Vercel이 `Preview – lds-storybook` · `Preview – lds-docs` 미리보기를 만듭니다 (Vercel 로그인 필요).
+
+## npm 배포 (main)
+
+main에 푸시되면 `.github/workflows/main-publish.yml`이 돌아갑니다.
+
+1. `pnpm --filter @lawkit/ui test` — 실패하면 중단
+2. head 커밋 메시지로 버전 올림 종류를 정함 — `[major]` → major, `[minor]` → minor, 없으면 patch
+3. `packages/ui-v3/package.json` 버전을 올려 `chore: release vX.X.X [skip ci]` 커밋 + `vX.X.X` 태그를 main에 푸시
+4. 빌드 후 npm publish, 텔레그램·Slack으로 결과 알림
+
+주의할 점:
+
+- **`package.json` 버전을 손으로 올리지 마세요.** 워크플로가 한 번 더 올립니다 (0.2.0으로 바꿔 두면 0.2.1로 나감).
+- 깨지는 변경은 커밋 메시지에 `[minor]`(0.x 동안) 또는 `[major]`를 넣습니다.
+- PR로 머지하면 head 커밋은 "Merge pull request …"라서, **PR 제목**(머지 커밋 본문에 들어감)이나 squash 메시지에 `[minor]`가 있어야 합니다.
+- 한 번 푸시에 한 번만 올라갑니다. 0.2.0과 0.3.0처럼 나눠 내려면 PR도 나눠 차례로 머지합니다.
+- `publish.yml`은 수동 실행 전용입니다.

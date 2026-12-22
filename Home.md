@@ -21,7 +21,9 @@ Law Design System(LDS)은 법무 도메인 서비스(Law.ai 등)를 위한 버�
 | 스타일링 | vanilla-extract |
 | 문서화 | Storybook (`apps/storybook`) + 제품 문서 사이트 (`apps/docs`), 자동 배포: Vercel |
 | 테스트 | Vitest + `@testing-library/react` |
-| 컴포넌트 수 | 54개 (2026-08 기준) |
+| 컴포넌트 수 | 77개 (2026-12, 0.3.0 기준) |
+| 디자인 기준 | Figma `Law-ai_Design-System` — 토큰 이름·값, 컴포넌트 구조를 이 파일에 맞춤 |
+| 버전별 바뀐 점 | `packages/ui-v3/README.md`의 "0.3.0 바뀐 점" · "0.2.0 바뀐 점" |
 | 제품 문서 사이트 | `apps/docs` → [lds-docs.vercel.app](https://lds-docs.vercel.app) (⌘K 검색, 다크모드, `/llms.txt`) |
 
 ## 저장소 정보

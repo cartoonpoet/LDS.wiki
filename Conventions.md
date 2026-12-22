@@ -90,7 +90,7 @@ export const TemplateCode: Story = {
 };
 ```
 
-- **꼭 넣어야 하는 props는 meta `args`에 기본값을 두세요.** `render` 없이 `parameters`만 있는 `TemplateCode`와 autodocs 문서 페이지는 `args`로 컴포넌트를 그리므로, 기본값이 없으면 `rows.map`처럼 undefined에서 오류가 나 페이지가 죽습니다 (0.3.0 ComparisonTable에서 실제로 났던 문제).
+- **꼭 넣어야 하는 props는 meta `args`에 기본값을 두세요.** `render` 없이 `parameters`만 있는 `TemplateCode`와 autodocs 문서 페이지는 `args`로 컴포넌트를 그리므로, 기본값이 없으면 `rows.map`처럼 undefined에서 오류가 나 페이지가 죽습니다 (0.2.0 ComparisonTable에서 실제로 났던 문제).
 - 모든 컴포넌트 스토리는 첫 스토리로 `TemplateCode`("Template Code"로 표시)를 두어, JSDoc에 묻힌 사용 예시를 Storybook 사이드바에서 바로 복사할 수 있게 합니다.
 - Storybook 사이드바 최상위 그룹 순서는 `Guide → Tokens → Components`로 고정되어 있습니다 (`apps/storybook/.storybook/preview.tsx`의 `storySort`).
 
